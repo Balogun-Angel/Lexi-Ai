@@ -37,7 +37,7 @@ LexiAI is an AI-powered PDF question-answering assistant that allows users to up
 
 ### AI & Document Processing
 
-* OpenAI API
+* Groq-hosted Llama 3.1 8B
 * Semantic Chunking
 * Vector Embeddings
 * Retrieval-Augmented Generation (RAG)
