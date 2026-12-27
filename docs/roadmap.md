@@ -2,7 +2,7 @@
 
 A practical, phase-by-phase plan for building the LexiAI MVP: upload a PDF, ask questions, and get streaming, citation-backed answers powered by RAG and pgvector.
 
-**Stack (planned):** React frontend · FastAPI backend · PostgreSQL + pgvector · OpenAI (or compatible) for embeddings and chat.
+**Stack:** React frontend · FastAPI backend · PostgreSQL + pgvector · local all-MiniLM-L6-v2 embeddings · Groq Llama 3.1 8B chat.
 
 ---
 
@@ -68,9 +68,9 @@ A practical, phase-by-phase plan for building the LexiAI MVP: upload a PDF, ask 
 | 1.4 | Upload UI | Frontend page with drag-and-drop or file picker and upload progress |
 
 **Done when:**
-- [ ] You can upload a PDF from the browser
-- [ ] The file appears in storage and a row exists in the database
-- [ ] Refreshing the page still shows the document in a list
+- [x] You can upload a PDF from the browser
+- [x] The file appears in storage and a row exists in the database
+- [x] Refreshing the page still shows the document in a list
 
 **Beginner tip:** Start with a 5–10 page PDF. Test with a scanned image-only PDF later — that needs OCR and is out of scope for the first pass.
 
@@ -90,8 +90,8 @@ A practical, phase-by-phase plan for building the LexiAI MVP: upload a PDF, ask 
 | 2.4 | Status UI | Show processing spinner or error message on the frontend |
 
 **Done when:**
-- [ ] Uploading a PDF triggers extraction automatically
-- [ ] You can inspect extracted text in the DB or via a debug endpoint
+- [x] Uploading a PDF triggers extraction automatically
+- [x] You can inspect extracted text in the DB or via a debug endpoint
 - [ ] Failed extractions show a clear error instead of hanging forever
 
 **Beginner tip:** Log the first 500 characters of extracted text to verify quality before building chunking.
@@ -113,7 +113,7 @@ A practical, phase-by-phase plan for building the LexiAI MVP: upload a PDF, ask 
 | 3.5 | Ingestion pipeline | Upload → extract → chunk → embed runs as one background flow |
 
 **Done when:**
-- [ ] A processed document has many chunk rows linked to it
+- [x] A processed document has many chunk rows linked to it
 - [ ] A test query like "What is the main topic?" returns the top 3–5 relevant chunks
 - [ ] Similarity scores look reasonable when you read the matched text
 
@@ -136,7 +136,7 @@ A practical, phase-by-phase plan for building the LexiAI MVP: upload a PDF, ask 
 | 4.5 | Conversation history | Optional: store messages per session in DB |
 
 **Done when:**
-- [ ] You can ask a question about an uploaded PDF and get a relevant answer
+- [x] You can ask a question about an uploaded PDF and get a relevant answer
 - [ ] Asking something **not** in the PDF produces an honest "I don't know" style response
 - [ ] Chat works for at least one full conversation without errors
 
@@ -180,7 +180,7 @@ A practical, phase-by-phase plan for building the LexiAI MVP: upload a PDF, ask 
 | 6.4 | Source preview | Clicking a citation shows the original chunk text |
 
 **Done when:**
-- [ ] Each answer displays at least one citation when context was used
+- [x] Each answer displays at least one citation when context was used
 - [ ] Clicking a citation shows text that actually came from the PDF
 - [ ] Answers without supporting chunks say so clearly
 
