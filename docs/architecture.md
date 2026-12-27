@@ -14,7 +14,7 @@ LexiAI follows a classic three-tier layout:
 2. **Backend** — FastAPI API that handles ingestion, retrieval, and LLM calls.
 3. **Data layer** — PostgreSQL with the pgvector extension for embeddings and relational metadata.
 
-External services provide **embedding** and **chat completion** APIs (e.g. OpenAI). The backend orchestrates them; the frontend never holds API keys.
+Embeddings run locally with sentence-transformers **all-MiniLM-L6-v2**; **chat completion** is served by Groq-hosted Llama 3.1 8B. The backend orchestrates both; the frontend never holds API keys.
 
 ```
 ┌─────────────┐     HTTPS      ┌─────────────┐     SQL/pgvector   ┌──────────────┐
@@ -83,12 +83,12 @@ Schema details: [database-schema.md](./database-schema.md).
 
 The database stores the **path or object key**, not the file bytes.
 
-### External AI provider
+### AI models
 
 | Call type | When | Typical model class |
 |-----------|------|---------------------|
-| Embeddings | Ingestion (per chunk) + each user question | `text-embedding-3-small` or equivalent |
-| Chat completion | Each chat message (RAG context in prompt) | `gpt-4o-mini` or equivalent |
+| Embeddings | Ingestion (per chunk) + each user question | Local sentence-transformers `all-MiniLM-L6-v2` |
+| Chat completion | Each chat message (RAG context in prompt) | Groq-hosted Llama 3.1 8B |
 
 All provider calls originate from the backend. Rate limits and retries are handled server-side.
 
@@ -194,7 +194,7 @@ No endpoint returns another user's `document_id`, chunks, or chat history.
 | Database | PostgreSQL 16+ | Reliable, JSON support, pgvector extension |
 | Vector search | pgvector | Keeps vectors alongside relational data; no extra DB for MVP |
 | PDF parsing | PyMuPDF or pdfplumber | Mature text extraction for digital PDFs |
-| Embeddings / LLM | OpenAI API (or compatible) | Simple SDKs; swap provider via env config later |
+| Embeddings / LLM | Local sentence-transformers all-MiniLM-L6-v2 embeddings; Groq-hosted Llama 3.1 8B chat | No embedding API cost; fast Groq inference; swap provider via env config later |
 | Containerization | Docker Compose (dev), Docker (prod) | Consistent Postgres + pgvector locally |
 | CI | GitHub Actions | Lint, test, build images (`.github/workflows/`) |
 
