@@ -41,6 +41,15 @@ def test_tools_used_records_search_and_answer():
     assert "page 3" in result["answer"]
 
 
+def test_empty_message_asks_for_question_without_model_call():
+    def exploding_model(messages):
+        raise AssertionError("model must not be called for empty message")
+    result = agent.run_agent("  ", search_fn=lambda q: {},
+                             call_model=exploding_model)
+    assert result["tools_used"] == []
+    assert "question" in result["answer"].lower()
+
+
 def test_tools_used_empty_when_no_tool():
     script = [{"stop_reason": "end_turn",
                "content": [{"type": "text", "text": "I can help with PDFs."}]}]
