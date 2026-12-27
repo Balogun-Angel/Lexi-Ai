@@ -43,6 +43,10 @@ LexiAI is an AI-powered PDF question-answering assistant that allows users to up
 * Retrieval-Augmented Generation (RAG)
 * PDF Text Extraction
 
+## Claude Agent (experimental)
+
+`backend/agent_v2` contains an isolated Claude API tool-use agent endpoint that I built and tested live locally in December 2026. It includes a 30-question evaluation set covering retrieval, citation, and refusal behavior. The agent is off by default and is not wired into the main app yet; the production chat path above uses Groq-hosted Llama 3.1 8B. See `backend/agent_v2/EVALUATION.md` for notes.
+
 ## 🚀 Getting Started
 
 ### Clone the Repository
