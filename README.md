@@ -15,6 +15,14 @@ LexiAI is an AI-powered PDF question-answering assistant that allows users to up
 * 🌙 Modern, responsive dark-mode UI
 * 📱 Native iOS prototype (Swift / SwiftUI) with offline demo documents
 
+## 🔄 How It Works
+
+1. **Upload** — a PDF is uploaded and its text is extracted page by page.
+2. **Chunk & embed** — the text is split into semantic chunks and embedded with all-MiniLM-L6-v2.
+3. **Store** — chunks and vectors are saved in PostgreSQL with pgvector, scoped to the user.
+4. **Search** — a question is embedded and matched against the document's chunks.
+5. **Answer** — the model answers from the retrieved chunks only, with citations to the exact pages. If the document does not contain the answer, LexiAI says so instead of guessing.
+
 ## 🏗️ Tech Stack
 
 ### Frontend
@@ -132,6 +140,10 @@ lexi-ai/
 ├── .env.example
 └── README.md
 ```
+
+## 🧩 A Hard Problem: Grounded Answers
+
+The hardest part was not generating answers, it was stopping the model from inventing them. I scoped retrieval to the authenticated user's own processed documents, required citations on every answer, and built a 30-question evaluation covering grounding, citation, and refusal behavior to check that LexiAI declines when the document does not contain the answer.
 
 ## 🗺️ Roadmap
 
