@@ -13,6 +13,7 @@ LexiAI is an AI-powered PDF question-answering assistant that allows users to up
 * 📌 Citation-based answers linked to relevant PDF pages
 * 📚 Conversation history
 * 🌙 Modern, responsive dark-mode UI
+* 📱 Native iOS prototype (Swift / SwiftUI) with offline demo documents
 
 ## 🏗️ Tech Stack
 
@@ -35,6 +36,11 @@ LexiAI is an AI-powered PDF question-answering assistant that allows users to up
 * PostgreSQL
 * pgvector
 
+### Mobile
+
+* Swift
+* SwiftUI
+
 ### AI & Document Processing
 
 * Groq-hosted Llama 3.1 8B
@@ -46,6 +52,10 @@ LexiAI is an AI-powered PDF question-answering assistant that allows users to up
 ## Claude Agent (experimental)
 
 `backend/agent_v2` contains an experimental Claude API tool-use agent endpoint that I built and tested live locally in December 2026. Its `search_documents` tool calls the same retrieval pipeline as the main app, scoped to the authenticated user's processed documents. It includes a 30-question evaluation set with expected behavior and a scoring runner covering retrieval, citation, and refusal behavior. The agent is off by default; the production chat path above uses Groq-hosted Llama 3.1 8B. See `backend/agent_v2/EVALUATION.md` for notes.
+
+## 📱 iOS Prototype
+
+`ios/` contains a native iOS prototype built with Swift and SwiftUI: a documents list and a chat screen styled to match the web app. Three demo documents carry real text chunks stored in the app, so questions are answered on-device by keyword retrieval with citation cards, and the app refuses when nothing matches. An API client matching the FastAPI `POST /chat` contract is included for connecting to the backend. See `ios/README.md` for how to run it in Swift Playgrounds or Xcode.
 
 ## 🚀 Getting Started
 
@@ -109,6 +119,7 @@ scripts\dev-reload.bat
 lexi-ai/
 ├── frontend/
 ├── backend/
+├── ios/
 ├── docs/
 │   ├── mockups/
 │   ├── architecture.md
@@ -125,12 +136,13 @@ lexi-ai/
 ## 🗺️ Roadmap
 
 * [x] Project initialization
-* [ ] Authentication
-* [ ] PDF upload and processing
-* [ ] Semantic chunking and embeddings
-* [ ] Vector search with pgvector
-* [ ] AI chat interface
-* [ ] Citation-based answers
+* [x] Authentication
+* [x] PDF upload and processing
+* [x] Semantic chunking and embeddings
+* [x] Vector search with pgvector
+* [x] AI chat interface
+* [x] Citation-based answers
+* [x] Native iOS prototype (Swift / SwiftUI)
 * [ ] Deployment
 
 ## 🎯 Motivation
